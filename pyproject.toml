@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm-qwen-hybrid"
+version = "0.3.0"
+authors = [{ name = "xx--xx", email = "15136305114@163.com" }]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+description = "Lightweight hybrid LLM serving engine for Qwen3.5 / Qwen3.8-27B (Gated DeltaNet + Full Attention) on a single 24GB GPU"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch>=2.6.0",
+    "triton>=3.2.0",
+    "transformers>=5.0.0",
+    "safetensors",
+    "flash-attn>=2.7.4",
+    "fla-core>=0.6.0",
+    "xxhash",
+    "einops",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+server = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "httpx",
+]
+
+[project.urls]
+Homepage = "https://github.com/xxxxxx-xx/vllm-qwen-hybrid"
+Repository = "https://github.com/xxxxxx-xx/vllm-qwen-hybrid"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nanovllm*"]
